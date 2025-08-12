@@ -1,0 +1,39 @@
+:root{
+  --bg:#0b0c0f; --card:#151821; --fg:#e9edf1; --muted:#9aa3b2; --primary:#4da3ff; --ring:#2a3342;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial}
+.appbar{position:sticky;top:0;background:#0a0d14;border-bottom:1px solid var(--ring);padding:12px 16px}
+.appbar h1{margin:0;font-size:18px;letter-spacing:.2px}
+.container{max-width:980px;margin:16px auto;padding:0 12px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:16px}
+h2{margin:0 0 12px 0;font-size:16px;color:#cfd6e2}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field span{font-size:12px;color:var(--muted)}
+.field input,.field select{
+  background:#0f121a;color:var(--fg);border:1px solid #2a3342;border-radius:10px;
+  padding:10px 12px;outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #4da3ff33}
+
+.checkbox{display:flex;align-items:center;gap:8px;font-size:14px;color:#c9d2df}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+button{
+  background:var(--primary);color:#05111f;border:none;padding:10px 14px;border-radius:12px;
+  font-weight:600;cursor:pointer
+}
+button:hover{filter:brightness(1.05)}
+button:active{transform:translateY(1px)}
+.results{display:grid;gap:8px}
+.item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 12px;border:1px solid var(--ring);border-radius:12px;background:#0f121a
+}
+.badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#0f2236;color:#b9dbff;border:1px solid #23466b}
+.meta{display:flex;gap:8px;align-items:center}
+.footer{opacity:.7;text-align:center;padding:20px}
