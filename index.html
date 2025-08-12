@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>EasIVT – Trouver des dates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="appbar">
+    <h1>EasIVT · Trouver des dates</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Paramètres</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span>Régime</span>
+          <select id="regime">
+            <option value="PRN">PRN</option>
+            <option value="T&E" selected>T&E</option>
+            <option value="Dose de charge">Dose de charge</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Médicament</span>
+          <select id="medicament">
+            <option value="aflibercept" selected>Aflibercept</option>
+            <option value="ranibizumab">Ranibizumab</option>
+            <option value="brolucizumab">Brolucizumab</option>
+          </select>
+        </label>
+
+        <!-- T&E uniquement -->
+        <label class="field te-only">
+          <span>Statut (T&E)</span>
+          <select id="statut">
+            <option value="stable" selected>Stable</option>
+            <option value="exsudatif">Exsudatif</option>
+            <option value="sec">Sec</option>
+          </select>
+        </label>
+
+        <label class="field te-only">
+          <span>Ajustement (sem, T&E)</span>
+          <select id="ajustement">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+
+        <!-- PRN / Dose de charge -->
+        <label class="field prn-load-only">
+          <span>Intervalle (sem, PRN / Dose de charge)</span>
+          <input id="intervalWeeks" type="number" min="1" max="16" value="4" />
+        </label>
+
+        <label class="field">
+          <span>Côté</span>
+          <select id="cote">
+            <option value="OD" selected>OD</option>
+            <option value="OG">OG</option>
+            <option value="bilateral">Bilatéral</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Nb IVT (série)</span>
+          <input id="nbInj" type="number" min="1" max="50" value="6" />
+        </label>
+
+        <!-- Dernière IVT (T&E seulement, facultatif) -->
+        <label class="field te-only">
+          <span>Dernière IVT (optionnel)</span>
+          <input id="lastIVT" type="date" />
+        </label>
+
+        <label class="field">
+          <span>Prochaine IVT</span>
+          <input id="nextIVT" type="date" />
+        </label>
+
+        <label class="field">
+          <span>Jour fixe IVT</span>
+          <select id="jourIVT">
+            <option value="">Aucun</option>
+            <option value="1">Lundi</option>
+            <option value="2">Mardi</option>
+            <option value="3">Mercredi</option>
+            <option value="4">Jeudi</option>
+            <option value="5">Vendredi</option>
+            <option value="6">Samedi</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Jour fixe dernière</span>
+          <select id="jourDerniere">
+            <option value="">Aucun</option>
+            <option value="1">Lundi</option>
+            <option value="2">Mardi</option>
+            <option value="3">Mercredi</option>
+            <option value="4">Jeudi</option>
+            <option value="5">Vendredi</option>
+            <option value="6">Samedi</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Contrôle</span>
+          <select id="controle">
+            <option value="toutes" selected>Avant toutes</option>
+            <option value="derniere">Avant dernière</option>
+            <option value="aucun">Aucun</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input id="excludeWE" type="checkbox" />
+          <span>Exclure week‑ends (dimanche et samedi si pas choisi)</span>
+        </label>
+
+        <label class="checkbox">
+          <input id="excludeJF" type="checkbox" />
+          <span>Exclure jours fériés (FR)</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="btnCalculer">Trouver les dates</button>
+        <button id="btnExport">Exporter iCal</button>
+        <button id="btnPrint">Imprimer</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Résultats</h2>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Local · RGPD‑friendly · Aucun envoi de données</small>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
